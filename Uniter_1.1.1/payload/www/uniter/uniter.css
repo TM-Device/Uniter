@@ -1,0 +1,376 @@
+
+    #uniter{font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:#e8f4ff;--shell:#101b2b;--panel:#192a40;--line:#344a63;--sub:#a3b8d1;--blue:#69d2ff;--mint:#78ebc5;--amber:#ffd18b}
+    #uniter *{box-sizing:border-box}
+    #uniter .tmd-app{background:radial-gradient(ellipse at 50% 25%,#223c58 0%,#101b2b 61%);border-radius:16px;padding:24px;min-width:0;box-shadow:inset 0 1px 0 #ffffff17}
+    #uniter .topbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+    #uniter .brand{display:flex;align-items:center;gap:10px;flex:1}
+    #uniter .brand-logo{background:#e8edf2;border-radius:6px;padding:7px;display:grid;place-items:center;width:57px;height:44px;flex:none}
+    #uniter .brand-logo img{max-width:100%;max-height:100%}
+    #uniter .name{font-size:20px;letter-spacing:-.6px;font-weight:600;line-height:1.1}
+    #uniter .small{color:var(--sub);font-size:12px;line-height:1.4}
+    #uniter .live{display:flex;align-items:center;gap:7px;color:var(--mint);font-size:12px}
+    #uniter .live:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 8px #78ebc580}
+    #uniter button{font:inherit;color:#e8f4ff;border:1px solid #405b77;background:#22354d;border-radius:9px;padding:10px 13px;min-height:40px;transition:background .18s,border-color .18s}
+    #uniter button:hover{background:#30516e;border-color:#76bce5}
+    #uniter button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+    #uniter .health-btn{display:flex;align-items:center;gap:8px;white-space:nowrap;font-size:13px}
+    #uniter .health-panel{margin-top:16px;padding:14px 15px;border:1px solid #486683;background:#162b40;border-radius:10px;display:grid;grid-template-columns:1.3fr repeat(3,1fr);gap:13px;align-items:center}
+    #uniter .health-panel[hidden]{display:none}
+    #uniter .health-word{color:var(--mint);font-size:15px;font-weight:500;line-height:1.35}
+    #uniter .health-val{font-size:17px;font-weight:500;white-space:nowrap}
+    #uniter .health-track{height:5px;background:#31465a;border-radius:6px;overflow:hidden;margin-top:5px}
+    #uniter .health-track span{height:100%;display:block;background:var(--mint)}
+    #uniter .stage{max-width:780px;margin:26px auto 0}
+    #uniter .rear{display:flex;align-items:center;justify-content:center;gap:8px;font-size:12px;color:#a8bed6;margin:0 auto 13px}
+    #uniter .rear-socket{width:26px;height:14px;border:2px solid #718398;border-radius:2px;background:#111720;box-shadow:0 1px 4px #0007;position:relative}
+    #uniter .rear-socket:after{content:"";position:absolute;left:3px;right:3px;top:3px;height:4px;background:#9faab5}
+    #uniter .rear-line{height:25px;border-left:1px dashed #91a8c1;margin-left:50%;margin-top:-10px;margin-bottom:-2px;opacity:.5}
+    #uniter .chassis{position:relative;margin:0 auto;filter:drop-shadow(0 15px 20px #0008)}
+    #uniter .case-top{position:relative;height:112px;clip-path:polygon(13% 0,87% 0,99.5% 100%,.5% 100%);background:linear-gradient(154deg,#526374,#1b2633 31%,#111923 69%,#273847);border-radius:36px 36px 0 0;box-shadow:inset 0 2px 6px #b8d4e455;display:grid;place-items:center}
+    #uniter .emboss{color:#0a1018;font-size:39px;font-weight:600;letter-spacing:-2.3px;transform:skewX(-11deg);text-shadow:1px 1px 0 #6e7c8b99;opacity:.85}
+    #uniter .front{position:relative;display:grid;grid-template-columns:.75fr 1fr 1fr 1fr .75fr;align-items:center;text-align:center;gap:0;min-height:99px;background:linear-gradient(169deg,#283746,#111821 30%,#080d12 75%,#1f2936);border:1px solid #526276;border-radius:48px 45px 39px 38px;box-shadow:inset 0 2px 3px #98b3ca44,inset 0 -4px 12px #0008;overflow:visible}
+    #uniter .power{display:grid;place-items:center;gap:7px;font-size:10px;color:#a9b5c3}
+    #uniter .led{display:inline-block;width:11px;height:7px;border-radius:20px;background:#3692b9;box-shadow:inset 0 0 1px #d9faff;transition:background .15s,box-shadow .15s}
+    #uniter .led.on,#uniter .led.slow,#uniter .led.fast{background:#b4edff;box-shadow:0 0 5px #46baff,0 0 16px #47baffb5}
+    #uniter .led.off{background:#2c3b47;box-shadow:none}
+    #uniter .led.slow{animation:tmd-slow 1.2s steps(1) infinite}
+    #uniter .led.fast{animation:tmd-slow .3s steps(1) infinite}
+    @keyframes tmd-slow{0%,100%{opacity:1}50%{opacity:.17}}
+    #uniter .physical-port{display:grid;justify-items:center;gap:7px;padding:12px 0 8px}
+    #uniter .usb-slot{position:relative;width:45px;height:23px;border:2px solid #9faab4;border-radius:3px;background:#070c12;box-shadow:0 0 0 1px #020508,0 2px 3px #000}
+    #uniter .usb-slot:before{content:"";position:absolute;left:4px;right:4px;top:4px;height:6px;background:linear-gradient(#cfd6dd,#6a7785);border-radius:1px}
+    #uniter .usb-slot:after{content:"";position:absolute;bottom:3px;left:9px;right:9px;border-bottom:3px dotted #b7c0c8}
+    #uniter .usb-caption{font-size:11px;color:#99aac0}
+    #uniter .connect-wrap{display:grid;justify-items:center;gap:5px;padding-right:4px}
+    #uniter button.connect{width:43px;height:43px;min-height:43px;padding:0;border-radius:50%;background:radial-gradient(circle at 30% 25%,#455b70,#1b2939 66%,#101822);border:1px solid #7990a4;box-shadow:inset 0 1px 1px #ffffff30,0 4px 6px #0007;display:grid;place-items:center;touch-action:manipulation;user-select:none}
+    #uniter button.connect:active{background:#162c40;box-shadow:0 0 12px #63c8ff6b}
+    #uniter .connect-label{font-size:10px;color:#a7bacd}
+    #uniter .cables{display:grid;grid-template-columns:.75fr 1fr 1fr 1fr .75fr;height:50px}
+    #uniter .wire{position:relative;justify-self:center;width:7px;height:100%;border-radius:8px;background:linear-gradient(90deg,#0c1018,#394b60 35%,#141f2b 80%);box-shadow:0 0 5px #0006}
+    #uniter .wire:before{content:"";height:12px;width:15px;position:absolute;top:-3px;left:50%;transform:translateX(-50%);background:linear-gradient(#4b5969,#17232f);border-radius:3px}
+    #uniter .wire.selected{background:linear-gradient(90deg,#18415e,#66cfff 45%,#24628b);box-shadow:0 0 10px #55beff66}
+    #uniter .wire.detached{height:52%;opacity:.25}
+    #uniter .drives{display:grid;grid-template-columns:.75fr 1fr 1fr 1fr .75fr;gap:6px;margin:0 -4px}
+    #uniter .drive-icon{width:45px;height:31px;border:1px solid #8393a6;background:linear-gradient(145deg,#54677b,#1a2939);border-radius:5px;position:relative;box-shadow:0 2px 3px #0003}
+    #uniter .drive-icon:after{content:"";width:5px;height:3px;position:absolute;bottom:5px;right:5px;border-radius:3px;background:#93e5fb;box-shadow:0 0 7px #47baff}
+    #uniter .drive-icon.wd{background:linear-gradient(145deg,#a44744,#661c29);border-color:#b15e6a}
+    #uniter .drive-icon.stick{width:42px;height:21px;margin:5px 0;background:linear-gradient(135deg,#b6c1cc,#5d6d7f);border:1px solid #c0c9d3}
+    #uniter .drive-icon.stick:before{content:"";position:absolute;right:-5px;top:4px;width:8px;height:11px;border:1px solid #96a4b3;background:#bfc8d0}
+    #uniter .drive-title{font-size:13px;font-weight:600;overflow-wrap:anywhere;line-height:1.25}
+    #uniter .drive-size{font-size:11px;color:#a5bad1}
+    #uniter .drive-mode{font-size:11px;color:#aac6e9;font-weight:500;white-space:nowrap}
+    #uniter .drive-mode.rw{color:var(--mint)}
+    #uniter .usage{height:5px;overflow:hidden;background:#3c4d63;border-radius:5px}
+    #uniter .usage span{display:block;height:100%;background:#79bbf6;border-radius:5px}
+    #uniter .drive-footer{display:flex;align-items:center;justify-content:space-between;gap:4px}
+    #uniter .footer{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:16px;color:#a2b7d0;font-size:11px;flex-wrap:wrap}
+    #uniter .legend{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+    #uniter .legend-item{display:flex;align-items:center;gap:6px;white-space:nowrap}
+    #uniter .legend .led{width:8px;height:6px}
+    @media(prefers-reduced-motion:reduce){#uniter .led.slow,#uniter .led.fast{animation:none;outline:1px dashed #a6eaff}}
+    @media(max-width:620px){
+      #uniter .tmd-app{padding:15px}
+      #uniter .stage{margin-top:20px}
+      #uniter .case-top{height:82px}
+      #uniter .emboss{font-size:31px}
+      #uniter .front{min-height:82px;border-radius:30px}
+      #uniter .usb-slot{width:31px;height:19px}
+      #uniter .usb-slot:after{left:6px;right:6px}
+      #uniter .connect-label{font-size:9px}
+      #uniter .drives{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:0}
+      #uniter .blank{display:none}
+      #uniter .health-panel{grid-template-columns:1fr 1fr}
+    }
+    @media(max-width:360px){#uniter .name{font-size:18px}#uniter .front{grid-template-columns:.6fr 1fr 1fr 1fr .8fr}#uniter button.connect{width:36px;height:36px;min-height:36px}#uniter .drive-title{font-size:12px}#uniter .drive-size{font-size:11px}}
+    #uniter .tmd-app{position:relative}
+    #uniter .gear{width:42px;padding:8px;display:grid;place-items:center}
+    #uniter .drive{position:relative;padding:11px 9px 8px;text-align:left;background:linear-gradient(150deg,#26394f,#18293e);border:1px solid #435974;border-radius:10px;min-width:0;display:grid;align-content:start;gap:8px}
+    #uniter .drive.selected{border-color:var(--blue);box-shadow:0 0 0 1px #69d2ff33,0 0 18px #25afff22}
+    #uniter .drive.detached{opacity:.68;border-style:dashed}
+    #uniter .drive-main{min-width:0;padding:0;background:transparent;border:0;border-radius:5px;text-align:left;display:grid;gap:6px;min-height:0}
+    #uniter .drive-main:hover{background:#ffffff08}
+    #uniter .drive-actions{display:flex;align-items:center;justify-content:space-between;gap:4px;padding-top:3px}
+    #uniter button.disk-control{padding:5px;border:0;background:#344b63;width:32px;min-height:32px;border-radius:6px;display:grid;place-items:center;flex:none}
+    #uniter button.disk-control:hover{background:#426985}
+    #uniter button.disk-control:disabled{opacity:.35}
+    #uniter button.disk-control svg{width:16px;height:16px}
+    #uniter .drive-state{font-size:11px;color:#a6bad0;overflow-wrap:anywhere;line-height:1.3}
+    #uniter .drive-state.pending{color:var(--amber)}
+    #uniter .connect-hint{margin:19px auto 0;text-align:center;color:#b1c8df;font-size:12px}
+    #uniter .overlay{position:absolute;inset:0;background:#08121dd9;border-radius:16px;z-index:5;display:grid;place-items:center;padding:16px}
+    #uniter .overlay[hidden]{display:none}
+    #uniter .dialog{width:min(100%,520px);border:1px solid #57728d;background:#18283b;border-radius:15px;box-shadow:0 20px 60px #0009;padding:20px;display:grid;gap:15px;max-width:100%}
+    #uniter .dialog-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+    #uniter .dialog-name{font-size:21px;font-weight:600;overflow-wrap:anywhere}
+    #uniter .close{min-height:35px;width:35px;padding:5px;display:grid;place-items:center}
+    #uniter .disk-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;border-bottom:1px solid #344a63;padding-bottom:13px}
+    #uniter .disk-fact{display:grid;gap:4px;min-width:0}
+    #uniter .disk-fact strong{font-size:14px;overflow-wrap:anywhere;font-weight:500}
+    #uniter .edit-fields{display:grid;gap:12px}
+    #uniter .edit-fields label{display:grid;gap:5px;font-size:12px;color:#b8cce1}
+    #uniter .edit-fields input,#uniter .edit-fields select{width:100%;font:inherit;font-size:14px;color:#e8f4ff;background:#0f1b2b;border:1px solid #526b85;border-radius:7px;padding:9px;min-width:0}
+    #uniter .dialog-actions{display:flex;justify-content:flex-end;align-items:center;gap:8px;flex-wrap:wrap}
+    #uniter .save{background:#28627e;border-color:#70a8c9}
+    #uniter .setting-entry{display:flex;justify-content:space-between;text-align:left;align-items:center;gap:12px}
+    #uniter .setting-entry strong{font-weight:500}
+    #uniter .setting-entry .small{display:block}
+    #uniter .settings-body{display:grid;gap:10px}
+    #uniter .settings-note{font-size:13px;line-height:1.5;color:#b9cce0}
+    #uniter .settings-note[hidden]{display:none}
+    @media(max-width:620px){#uniter .drive{padding:8px 6px}#uniter .drive-actions{gap:2px}#uniter .drive-state{font-size:11px}#uniter .dialog{padding:14px;gap:10px}#uniter .disk-facts{gap:8px}#uniter .overlay{padding:8px}#uniter .health-btn{white-space:normal}}
+    @media(pointer:coarse){#uniter button.disk-control{min-height:38px;width:38px}}
+    #uniter .stage{margin-top:24px}
+    #uniter .chassis{isolation:isolate}
+    #uniter .case-top{height:105px;border-radius:0;clip-path:polygon(10% 0,90% 0,100% 100%,0 100%);background:repeating-linear-gradient(0deg,#fff1 0px,transparent 1px,transparent 4px),linear-gradient(155deg,#788a9c,#425366 37%,#2d3e50 76%,#536474);box-shadow:inset 0 2px 0 #b8c5d2,inset 0 -3px 0 #152231;position:relative;display:grid;place-items:center}
+    #uniter .case-top .emboss{color:#d7e5ef;text-shadow:0 2px 0 #101c2a,0 -1px 0 #fff2;opacity:.97;font-size:34px;letter-spacing:1.6px;transform:skewX(-11deg);font-weight:500}
+    #uniter .front{border-radius:3px 3px 6px 6px;min-height:91px;background:linear-gradient(170deg,#26394a,#111b26 33%,#0a111a);border-top:2px solid #8797a7;border-bottom:3px solid #080f17;box-shadow:inset 0 1px 2px #809aaf22}
+    #uniter .rear-port{position:absolute;top:7px;right:13%;display:flex;align-items:center;gap:6px;color:#dfeaf3;background:#152536c9;border:1px solid #5e7086;border-radius:3px;padding:4px 7px;font-size:11px;line-height:1;z-index:2}
+    #uniter .rear-port .rear-socket{width:24px;height:13px;border-color:#a4b4c3}
+    #uniter .rear-port .led{width:7px;height:6px}
+    #uniter .rear-label{white-space:nowrap;letter-spacing:.2px}
+    #uniter button[data-eject]{color:#10202d;background:#80dafa;border:1px solid #a9eaff;box-shadow:0 0 10px #69d2ff30;border-radius:7px;width:40px;min-height:36px}
+    #uniter button[data-eject]:hover{background:#c9f3ff;border-color:#e4fbff}
+    #uniter button[data-eject]:disabled{background:#3e637a;border-color:#536b7d;color:#d8e5ee;opacity:.7;box-shadow:none}
+    #uniter .eject-mark{display:block;position:relative;width:19px;height:20px}
+    #uniter .eject-mark::before{content:"";position:absolute;left:1px;right:1px;top:1px;height:13px;background:currentColor;clip-path:polygon(50% 0,100% 100%,0 100%)}
+    #uniter .eject-mark::after{content:"";position:absolute;left:1px;right:1px;bottom:1px;height:3px;background:currentColor;border-radius:1px}
+    #uniter .eject-mark.reconnect::before{top:8px;left:1px;right:1px;height:3px;clip-path:none}
+    #uniter .eject-mark.reconnect::after{top:1px;left:8px;width:3px;height:17px}
+    #uniter .log{grid-column:1/-1;border-top:1px solid #47607866;padding-top:12px;display:grid;gap:6px}
+    #uniter .log-title{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#d7e9f9;margin-bottom:3px}
+    #uniter .log-line{display:grid;grid-template-columns:68px 8px minmax(0,1fr);align-items:center;gap:9px;color:#ccdef0;font-size:12px;line-height:1.4;padding:3px 0}
+    #uniter .log-time{font-variant-numeric:tabular-nums;color:#92b0c9}
+    #uniter .log-dot{width:6px;height:6px;display:block;background:var(--mint);border-radius:50%}
+    #uniter .log-dot.wait{background:var(--amber)}
+    #uniter .log-text{overflow-wrap:anywhere}
+    @media(max-width:620px){#uniter .case-top{height:80px}#uniter .case-top .emboss{font-size:27px}#uniter .rear-port{top:5px;right:12%;padding:3px 5px}#uniter .rear-label{font-size:10px}#uniter .rear-port .rear-socket{width:18px;height:10px}#uniter .rear-port .rear-socket:after{top:1px;height:3px}#uniter .front{min-height:82px}#uniter button[data-eject]{width:34px;min-height:34px}}
+    #uniter .chassis{padding-bottom:10px;isolation:isolate}
+    #uniter .case-top{clip-path:none;isolation:isolate;border-radius:26% / 45%;height:118px;margin:0 1%;background:linear-gradient(155deg,#8b9aaa,#485b6d 39%,#334456 77%,#718294);box-shadow:inset 0 2px 2px #cbd9e7,inset 0 -4px 2px #a0b2c2,0 5px 0 #15212c;z-index:2}
+    #uniter .front{margin-top:-17px;padding-top:18px;border-radius:0 0 18% 18% / 0 0 30% 30%;min-height:110px;border:0;background:linear-gradient(170deg,#324355,#18232d 40%,#090f15 90%);box-shadow:inset 0 -4px 8px #000b;z-index:1}
+    #uniter .chassis:after{content:"";position:absolute;bottom:0;left:1%;right:1%;height:38px;border-radius:24% / 52%;background:linear-gradient(#697b8c,#a1afbb 48%,#394858 54%,#263440);box-shadow:0 3px 4px #0008;z-index:0}
+    #uniter button.rear-port{top:11px;right:13%;position:absolute;min-height:30px;padding:5px 9px;border-radius:7px;display:flex;align-items:center;gap:6px}
+    #uniter .rear-device{display:flex;justify-content:flex-end;padding-right:13%;margin-bottom:0}
+    #uniter .rear-device[hidden]{display:none}
+    #uniter .rear-device .drive{width:clamp(138px,28%,190px)}
+    #uniter .rear-wire{height:28px;display:flex;justify-content:flex-end;padding-right:23%}
+    #uniter .rear-wire[hidden]{display:none}
+    #uniter .rear-wire .wire{height:100%}
+    #uniter .drive-icon{background:linear-gradient(145deg,#ffffff35,#0005),var(--device-color,#54677b);border-color:#ffffff55}
+    #uniter .drive-icon.stick{background:linear-gradient(145deg,#ffffff35,#0005),var(--device-color,#adb9c6)}
+    #uniter .drive-icon.ssd{width:43px;height:26px;border-radius:3px}
+    #uniter .drive-icon.generic{width:35px;height:25px;border:1px dashed #b6cadd}
+    #uniter #uniter-disk-overlay:not([hidden]){position:relative;inset:auto;margin-top:16px;background:none;padding:0}
+    #uniter .tmd-app:has(#uniter-disk-overlay:not([hidden])) .stage,#uniter .tmd-app:has(#uniter-disk-overlay:not([hidden])) .footer,#uniter .tmd-app:has(#uniter-disk-overlay:not([hidden])) .health-panel{display:none}
+    #uniter .dialog{width:min(100%,650px)}
+    #uniter .details-toggle{justify-self:start;display:flex;gap:8px;align-items:center}
+    #uniter .more-facts[hidden],#uniter .appearance[hidden]{display:none}
+    #uniter .more-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding-bottom:10px;border-bottom:1px solid #344a63}
+    #uniter .appearance{display:grid;grid-template-columns:62px minmax(0,1fr);gap:12px;align-items:center;padding:12px;background:#102033;border-radius:8px}
+    #uniter .appearance-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    #uniter .appearance input[type=color]{height:38px;padding:4px}
+    #uniter .appearance .small{grid-column:1/-1}
+    @media(max-width:620px){#uniter .case-top{height:90px}#uniter .front{min-height:100px}#uniter button.rear-port{right:7%;top:5px;min-height:26px;padding:3px 5px}#uniter .rear-device{padding-right:7%}#uniter .rear-wire{padding-right:24%}#uniter .appearance-fields{grid-template-columns:1fr}}
+    /* Perspective projection: separate thin top and bottom plates, with a rounded front housing between. */
+    #uniter .chassis{margin:0 3% 0 0;padding-bottom:13px;isolation:isolate;filter:drop-shadow(0 13px 15px #0007)}
+    #uniter .case-top{clip-path:none;isolation:isolate;background:none;box-shadow:none;border-radius:0;margin:0;height:119px;z-index:3;position:relative}
+    #uniter .case-top::before,#uniter .case-top::after{content:"";position:absolute;inset:0;clip-path:polygon(15% 2%,85% 2%,89% 4%,92% 10%,95% 24%,97.5% 45%,99% 66%,99.6% 76%,99% 83%,97.4% 89%,94.8% 93%,90% 96%,82% 98%,68% 99.3%,50% 100%,32% 99.3%,18% 98%,10% 96%,5.2% 93%,2.6% 89%,1% 83%,.4% 76%,1% 66%,2.5% 45%,5% 24%,8% 10%,11% 4%);z-index:-1}
+    #uniter .case-top::before{transform:translateY(6px);background:linear-gradient(90deg,#465969,#9aabb8 17%,#8496a7 50%,#667b8f 83%,#354551)}
+    #uniter .case-top::after{background:linear-gradient(165deg,#7c8e9f 0%,#536777 18%,#324454 47%,#253442 75%,#435666 100%);box-shadow:none}
+    #uniter .case-top .emboss{color:#c8d7e3;letter-spacing:1.6px;transform:skewX(-11deg) translateY(-4px);text-shadow:0 2px 0 #101b25}
+    #uniter .front{z-index:2;margin:-12px 0 0;padding:16px 1.5% 8px;min-height:105px;border:0;border-radius:5% 5% 11% 11% / 22% 22% 46% 46%;background:linear-gradient(90deg,#0b1118 0%,transparent 10%,transparent 90%,#080d13 100%),linear-gradient(180deg,#32424e 0%,#1d2934 18%,#101820 55%,#090f16 95%);box-shadow:inset 0 -3px 4px #0009;grid-template-columns:.75fr 1fr 1fr 1fr 1fr}
+    #uniter .chassis::after{height:36px;bottom:2px;left:0;right:0;border-radius:11% / 49%;background:linear-gradient(90deg,#465462,#9aabb6 15%,#7d8d9b 50%,#4c5c6e 92%,#303e4d);box-shadow:inset 0 -4px 2px #202d38,0 4px 5px #0008;z-index:1}
+    #uniter .device-zone{position:relative}
+    #uniter .cables,#uniter .drives{grid-template-columns:.75fr repeat(4,minmax(0,1fr));gap:7px;margin:0}
+    #uniter .cables{height:48px}
+    #uniter .cables .wire{border-radius:0 0 4px 4px}
+    #uniter .rear-route{position:absolute;pointer-events:none;top:31px;right:0;bottom:0;width:10%;border-top:2px dashed #7ca1c2;border-right:2px dashed #7ca1c2;border-bottom:2px dashed #7ca1c2;border-radius:0 14px 14px 0;opacity:.65}
+    #uniter .rear-route::after{content:"";position:absolute;bottom:-6px;left:-3px;width:7px;height:7px;background:#a5bdd3;border-radius:50%}
+    #uniter .rear-route.live-route{border-color:#6ed4ff;opacity:1}
+    #uniter .rear-column{display:grid;align-content:stretch;min-width:0}
+    #uniter .rear-column .drive{border-style:dashed}
+    #uniter .rear-column .drive[hidden],#uniter .rear-empty[hidden]{display:none}
+    #uniter .rear-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-width:0;border:1px dashed #57718b;border-radius:10px;padding:8px 5px;color:#a6bad0;text-align:center;background:#14223644}
+    #uniter .rear-empty button{padding:7px 8px;font-size:12px;min-height:34px}
+    #uniter .rear-column .rear-heading{font-size:11px;color:#a5bad1;letter-spacing:.25px}
+    #uniter .rear-column .rear-socket{display:block;width:32px;height:17px}
+    #uniter .rear-column .rear-heading-row{display:flex;gap:6px;align-items:center;justify-content:space-between}
+    #uniter .rear-column .rear-heading-row .led{width:7px;height:6px}
+    #uniter .rear-column .rear-remove{font-size:11px;padding:6px;min-height:32px}
+    #uniter .rear-column .rear-remove[hidden]{display:none}
+    @media(max-width:620px){
+      #uniter .case-top{height:92px}
+      #uniter .front{min-height:95px;grid-template-columns:.75fr 1fr 1fr 1fr .75fr}
+      #uniter .chassis{margin-right:3%}
+      #uniter .cables{grid-template-columns:repeat(3,minmax(0,1fr));padding:0 9%;gap:7px}
+      #uniter .cables .blank,#uniter .cables .rear-spacer{display:none}
+      #uniter .drives{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+      #uniter .rear-column{grid-column:1/-1}
+      #uniter .rear-empty{flex-direction:row;justify-content:space-between;padding:8px 12px}
+      #uniter .rear-route{display:none}
+      #uniter .rear-column .drive{max-width:none}
+    }
+    @media(max-width:365px){#uniter .case-top{height:78px}#uniter .front{min-height:90px}#uniter .drive-actions{gap:1px}#uniter button.disk-control{width:28px;min-height:32px}#uniter button[data-eject]{width:31px}}
+  
+#uniter .chassis{padding-bottom:0}
+#uniter .chassis::after{display:none}
+#uniter .front{border-bottom:3px solid #293744;border-radius:5% 5% 11% 11% / 22% 22% 46% 46%;min-height:88px}
+#uniter .case-top{height:94px}
+#uniter .front .physical-port{padding:9px 0 6px}
+#uniter .tmd-app{max-width:1080px;margin:0 auto}
+#uniter .tmd-app [hidden]{display:none!important}
+#uniter{max-width:1100px;margin:20px auto}
+#uniter .drive-icon{display:block}
+#uniter .drive-empty{display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:115px;border:1px dashed #47607c;border-radius:10px;color:#a6bad0;gap:8px;min-width:0;text-align:center;padding:8px}
+#uniter .drive-main{width:100%;padding:0}
+#uniter .drive-title{font-size:13px}
+#uniter .drive-name-row{display:flex;align-items:center;gap:8px;min-width:0}
+#uniter .drive-name-row .drive-icon{flex:none}
+#uniter .drive-mode{font-weight:600}
+#uniter .drive-footer{align-items:flex-start}
+#uniter .drive-actions{justify-content:flex-end}
+#uniter .rear-column{grid-column:auto}
+#uniter .drive .port-label{font-size:11px;color:#b5cbe0}
+#uniter .status-banner{margin-top:12px;padding:8px 12px;color:#f6d692;background:#352b21;border:1px solid #705333;border-radius:7px;overflow-wrap:anywhere}
+#uniter .login{max-width:420px;margin:32px auto;display:grid;gap:14px}
+#uniter .login label{display:grid;gap:6px;color:#b8cce1;font-size:13px}
+#uniter .login input{font:inherit;background:#0f1b2b;border:1px solid #526b85;border-radius:7px;padding:10px;color:#e8f4ff}
+#uniter .overlay:not([hidden]){position:relative;inset:auto;margin-top:16px;background:none;padding:0}
+#uniter .dialog{width:min(100%,650px)}
+#uniter .dialog-actions .save{background:#28627e}
+#uniter .gear{position:relative}
+#uniter a{color:#9edbff}
+#uniter .menu-list{display:grid;gap:10px}
+#uniter .menu-list a{padding:10px 0}
+#uniter .known-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #344a63}
+#uniter .known-row span{overflow-wrap:anywhere}
+#uniter .health-panel{grid-template-columns:repeat(4,minmax(0,1fr))}
+#uniter .log-line{grid-template-columns:145px 8px minmax(0,1fr)}
+#uniter .log-time{font-size:11px}
+#uniter .led.red{background:#ff8585;box-shadow:0 0 8px #f44}
+#uniter .port-control{font-size:11px}
+#uniter .hand{cursor:pointer}
+#uniter button:disabled{opacity:.5;cursor:default}
+#uniter .panel-note{color:#9fb5cd;font-size:12px;line-height:1.4}
+#uniter .volume-choice{display:grid;gap:6px}
+#uniter .volume-choice button{text-align:left}
+#uniter .drive.selected{border-color:#69d2ff}
+#uniter .wire.empty{opacity:.15;height:40%}
+#uniter .rear-route{width:10%;top:26px}
+#uniter .footer{margin-top:14px}
+#uniter .health-panel .log{max-height:360px;overflow:auto}
+#uniter .health-word.bad{color:#ffd18b}
+@media(max-width:620px){
+#uniter{margin:0 auto}
+#uniter .tmd-app{padding:13px}
+#uniter .case-top{height:74px}
+#uniter .case-top .emboss{font-size:28px}
+#uniter .front{min-height:82px}
+#uniter .drives{grid-template-columns:repeat(3,minmax(0,1fr))}
+#uniter .rear-column{grid-column:1/-1}
+#uniter .drive-name-row{display:grid}
+#uniter .health-panel{grid-template-columns:1fr 1fr}
+#uniter .log-line{grid-template-columns:105px 7px minmax(0,1fr)}
+}
+
+#uniter button.brand-logo{
+    width:57px;
+    height:44px;
+    min-height:44px;
+    padding:7px;
+    background:#e8edf2;
+    border:0;
+    border-radius:6px;
+    cursor:pointer;
+}
+#uniter button.brand-logo:hover{
+    background:#fff;
+}
+
+#uniter .footer-status{
+    text-align:right;
+    color:#a2b7d0;
+    font-size:12px;
+}
+#uniter #actionMessage{
+    color:#a4d5ef;
+}
+#uniter .status-banner{
+    margin-top:6px;
+    padding:3px 0;
+    background:transparent;
+    border:0;
+    color:#ffd18b;
+    font-size:12px;
+}
+
+/* Uniter 1.0.4 */
+#uniter .footer{justify-content:flex-end}
+
+/* Uniter 1.0.5: compact empty slots and separate info/eject actions. */
+#uniter .drives{align-items:start}
+#uniter .drives > div{align-self:start;min-width:0}
+#uniter .rear-column{align-content:start}
+#uniter .drive-empty{min-height:115px;height:115px;justify-content:center}
+#uniter .drive-actions{justify-content:space-between;padding-top:4px}
+#uniter button.info-control{
+    margin-right:auto;
+    color:#a5c7e4;
+    border:1px solid #536e89;
+    background:transparent;
+    border-radius:50%;
+    width:32px;
+    height:32px;
+    min-height:32px;
+    padding:0;
+}
+#uniter button.info-control:hover{color:#e2f5ff;border-color:#82cfff;background:#29455d}
+#uniter .info-mark{
+    display:block;position:relative;
+    width:18px;height:18px;
+    border:1.6px solid currentColor;border-radius:50%;
+}
+#uniter .info-mark::before{
+    content:"";position:absolute;left:50%;top:3px;
+    transform:translateX(-50%);width:2.5px;height:2.5px;
+    border-radius:50%;background:currentColor;
+}
+#uniter .info-mark::after{
+    content:"";position:absolute;left:50%;top:7px;
+    transform:translateX(-50%);width:2px;height:6px;
+    border-radius:1px;background:currentColor;
+}
+@media(pointer:coarse){
+    #uniter button.info-control{width:38px;height:38px;min-height:38px}
+}
+
+/* Uniter 1.0.6: live serving capacity on the lid, below the product name. */
+#uniter .case-brand{display:grid;justify-items:center;gap:3px;max-width:84%;text-align:center}
+#uniter .case-brand .emboss{line-height:1.08;transform:skewX(-11deg)}
+#uniter .serving{color:#c3d6e5;font-size:12px;line-height:1.3;letter-spacing:.15px;white-space:normal;text-shadow:0 1px 2px #0e1925;font-variant-numeric:tabular-nums}
+@media(max-width:620px){#uniter .case-brand{gap:2px}#uniter .serving{font-size:11px}}
+
+/* Health and mount warnings remain in the existing visual layout. */
+.nand-panel{grid-column:1/-1;border-top:1px solid rgba(151,187,224,.18);padding-top:12px}
+.nand-panel .disk-facts{margin:8px 0;grid-template-columns:repeat(auto-fit,minmax(125px,1fr))}
+.nand-panel details{font-size:12px;margin:6px 0;color:#b9cde0}
+.nand-panel summary{cursor:pointer;padding:6px 0}
+.nand-part,.nand-event{overflow-wrap:anywhere;padding:4px 0}
+.mount-warning{color:#f2b66e!important;white-space:normal;overflow-wrap:anywhere}
+
+/* Interpreted health: keep counters collapsed and make advice readable. */
+#uniter .health-healthy{color:#8ce4ba}
+#uniter .health-unknown{color:#b4c7d9}
+#uniter .health-attention{color:#ffd18b}
+#uniter .health-critical{color:#ff9e9e}
+#uniter .health-overview{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#uniter .health-group{border:1px solid rgba(151,187,224,.18);border-radius:8px;padding:10px 12px;min-width:0}
+#uniter .health-group-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:4px;font-size:13px}
+#uniter .health-group-head span{white-space:nowrap;font-size:12px}
+#uniter .health-group .small{white-space:normal;overflow-wrap:anywhere;line-height:1.45}
+#uniter .health-issue{border-left:2px solid #9aafbf;padding:8px;margin-top:8px;background:#102234;border-radius:4px;overflow-wrap:anywhere;font-size:12px}
+#uniter .health-border-attention{border-color:#ffd18b}
+#uniter .health-border-critical{border-color:#ff9e9e}
+#uniter .health-action{margin-top:5px;line-height:1.45;color:#e8f4ff}
+#uniter .nand-panel summary{cursor:pointer;color:#b9cde0;font-size:13px}
+#uniter .log-advice{grid-column:3/-1;font-size:11px;color:#ffd18b;line-height:1.4;overflow-wrap:anywhere}
+@media(max-width:620px){#uniter .health-overview{grid-template-columns:1fr}#uniter .log-advice{grid-column:1/-1}}

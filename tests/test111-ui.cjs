@@ -1,0 +1,36 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert');
+const root='Uniter_1.1.1/payload/www/uniter/';
+const js=fs.readFileSync(root+'uniter.js','utf8');
+const html=fs.readFileSync(root+'index.html','utf8');
+for(const m of js.matchAll(/\$\('([^']+)'\)/g))assert(html.includes('id="'+m[1]+'"'),m[1]);
+const listeners={},els={},timers=new Map();let seq=0,polls=0,commands=0,rendered=0;
+function element(){return {hidden:false,style:{setProperty(){},removeProperty(){}},classList:{toggle(){}},setAttribute(){},addEventListener(){},replaceChildren(){},append(){},querySelector(){return element()},elements:{shape:{},color:{},mode:{querySelector(){return {}}},share:{}}}}
+const document={hidden:false,getElementById(id){return els[id]||(els[id]=element())},createElement:element,addEventListener(n,f){listeners[n]=f}};
+const data={fresh:true,nas:true,samba:true,time:Math.floor(Date.now()/1000),nand:{state:'attention'},ports:[1,2,3,4].map(port=>({port,occupied:false,disks:[],can_select:false,can_eject:false,action_ready:true}))};
+data.ports[2].occupied=true;data.ports[2].disks=[{volumes:[{state:'shared',total:4e12}]}];
+const c=vm.createContext({document,location:{origin:'https://192.0.2.103',hostname:'192.0.2.103'},window:{},AbortController,performance,console,setTimeout(fn,ms){timers.set(++seq,{fn,ms});return seq},clearTimeout(i){timers.delete(i)},fetch:async(url,opts)=>{if(url==='/cgi-bin/uniter-status'){polls++;assert.equal(opts.method,'GET');return {ok:true,json:async()=>structuredClone(data)}}commands++;return {ok:true,json:async()=>({queued:true,id:'abc'})}},rendered:()=>rendered++});
+vm.runInContext(js.replace(/\bpoll\(\);\s*$/,''),c);
+vm.runInContext('render=()=>rendered()',c);
+(async()=>{
+ assert.equal(await vm.runInContext('poll()',c),undefined);
+ assert.equal(polls,1);assert.equal(commands,0);
+ assert.equal(vm.runInContext('servingText(latest)',c),'Serving 4 TB. Plug in for more.');
+ vm.runInContext('latest.ports.forEach(p=>p.occupied=true)',c);
+ assert.equal(vm.runInContext('servingText(latest)',c),'Serving 4 TB.');
+ document.hidden=true;listeners.visibilitychange();
+ assert.equal(timers.size,0);
+ await vm.runInContext('poll()',c);assert.equal(polls,1);
+ document.hidden=false;listeners.visibilitychange();await new Promise(r=>setImmediate(r));
+ assert.equal(polls,2);
+ assert(vm.runInContext('latest.fresh',c));
+ assert.equal(commands,0);
+ vm.runInContext('latest.health={level:"healthy",groups:[]};renderHealth()',c);
+ assert.equal(els.healthWord.textContent,"I'm feeling good!");
+ vm.runInContext('latest.health={level:"critical",groups:[{name:"Internal flash storage",level:"critical",issues:[{level:"critical",title:"ECC error",detail:"Read failed",action:"Back up now."}]}]};renderHealth()',c);
+ assert.equal(els.healthWord.textContent,"I need your attention!");
+ vm.runInContext('latest.fresh=false;renderHealth()',c);
+ assert.equal(els.healthWord.textContent,"I can't check everything yet.");
+ assert(vm.runInContext('activityAction("EJECT WAIT: writable file open").includes("Safe to remove")',c));
+ console.log("Health states, stale override, activity action: OK");
+ console.log('Mock browser: HTML IDs, serving punctuation, single GET polling, hidden pause, resume, no Python RPC for status: OK');
+})().catch(e=>{console.error(e);process.exit(1)});

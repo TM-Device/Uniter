@@ -1,0 +1,84 @@
+#!/usr/bin/python3
+import os, re, sys, json, time
+ROOT="/tmp/iconnect-nas"
+REG="/etc/iconnect-nas/disks.json"
+STATE=ROOT+"/state.json"
+COMMANDS=ROOT+"/web-commands"
+SYS="/sys/class/block"
+LED="/sys/class/leds"
+
+def read(path):
+    try:
+        with open(path,errors="replace") as f:return f.read().strip()
+    except OSError:return ""
+
+def obj(path):
+    try:return json.loads(read(path))
+    except (ValueError,TypeError):return {}
+
+def num(path):
+    try:return int(read(path))
+    except ValueError:return None
+
+def running(kind):
+    for p in os.listdir("/proc"):
+        if not p.isdigit():continue
+        if kind=="nas" and "/usr/sbin/iconnect-nasd.py" in read("/proc/"+p+"/cmdline").split("\x00"):return True
+        if kind=="samba" and read("/proc/"+p+"/comm")=="smbd":return True
+    return False
+
+def led(name):
+    base=LED+"/"+name+"/"
+    trig=read(base+"trigger")
+    if not trig:return {"mode":"unknown"}
+    brightness=num(base+"brightness")
+    if "[timer]" in trig:
+        return {"mode":"timer","on_ms":num(base+"delay_on"),"off_ms":num(base+"delay_off"),"brightness":brightness}
+    if "[none]" not in trig and "[default-on]" not in trig:
+        return {"mode":"trigger","trigger":trig,"brightness":brightness}
+    return {"mode":"on" if brightness else "off","brightness":brightness}
+
+def status():
+    data=obj(ROOT+"/public-status.json")
+    if not data or not 0<=time.time()-data.get("time",0)<6:
+        return {"error":"NAS state unavailable"}
+    return data
+
+def command(arg):
+    action=arg.get("action");port=arg.get("port");token=arg.get("token")
+    if action not in ("select","eject","preferences") or type(port) is not int or port not in range(1,5) or not isinstance(token,str) or not re.fullmatch(r"[a-f0-9]{32}",token):
+        return {"error":"Invalid request"}
+    s=obj(STATE)
+    if not running("nas") or not 0<=time.time()-s.get("time",0)<20:
+        return {"error":"NAS state unavailable"}
+    p=next((x for x in s.get("ports",[]) if x["port"]==port),{})
+    if p.get("token")!=token:return {"error":"Device changed; refresh"}
+    if action=="eject" and not p.get("can_eject"):return {"error":"Port cannot be ejected"}
+    if action=="select" and not p.get("can_select"):return {"error":"Port cannot be selected"}
+    if len(os.listdir(COMMANDS))>=16:return {"error":"Command queue busy"}
+    cmd={"action":action,"port":port,"token":token,"time":time.time()}
+    if action=="preferences":
+        for key in ("uuid","name","mode","shape","color"):
+            value=arg.get(key)
+            if not isinstance(value,str) or len(value)>80:return {"error":"Invalid preference"}
+            cmd[key]=value
+    ident=os.urandom(16).hex()
+    path=COMMANDS+"/.request-"+ident
+    fd=os.open(path,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)
+    try:
+        with os.fdopen(fd,"w") as f:json.dump(cmd,f)
+        os.replace(path,COMMANDS+"/"+ident+".json")
+    finally:
+        if os.path.exists(path):os.unlink(path)
+    return {"id":ident,"queued":True}
+
+if __name__=="__main__":
+    if sys.argv[1:]==["list"]:
+        print(json.dumps({"status":{},"command":{"action":"string","port":0,"token":"string","uuid":"string","name":"string","mode":"string","shape":"string","color":"string"}}))
+    elif len(sys.argv)==3 and sys.argv[1]=="call":
+        try:
+            if sys.argv[2]=="status":out=status()
+            elif sys.argv[2]=="command":out=command(json.load(sys.stdin))
+            else:out={"error":"Unknown method"}
+            print(json.dumps(out,ensure_ascii=True))
+        except Exception as e:print(json.dumps({"error":str(e)[:160]}))

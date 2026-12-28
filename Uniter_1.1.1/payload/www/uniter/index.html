@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Cache-Control" content="no-store"><title>Uniter</title><link rel="stylesheet" href="uniter.css?v=111"><script defer src="uniter.js?v=111"></script><style>body{margin:0;background:#0b1522;color:#e8f4ff;font-family:system-ui,sans-serif}</style></head>
+<body><main id="uniter"><div class="tmd-app">
+<header class="topbar"><div class="brand"><button type="button" class="brand-logo" id="homeButton" aria-label="Home"><img src="TMD.svg" alt="TM Device"></button><div><div class="name">Uniter</div><div class="small" id="address"></div></div></div>
+<span id="healthBadge" class="small"></span><button type="button" class="health-btn" id="healthButton">♡ How are you feeling?</button><button type="button" class="gear" id="settingsButton" aria-label="Open LuCI" title="Advanced settings · LuCI">⚙</button></header>
+<div id="banner" class="status-banner" role="status" hidden></div>
+<div id="app">
+<section class="health-panel" id="health" hidden>
+<div><div class="health-word" id="healthWord"></div><div class="small" id="services"></div></div>
+<div><div class="small">Memory</div><div class="health-val" id="memory"></div><div class="health-track"><span id="memoryBar"></span></div></div>
+<div><div class="small">Load (1 min)</div><div class="health-val" id="load"></div></div>
+<div><div class="small">Uptime</div><div class="health-val" id="uptime"></div></div>
+<div class="health-overview" id="healthOverview"></div>
+<details class="nand-panel"><summary>Technical details · internal NAND and system counters</summary><div class="log-title">Internal NAND <span id="nandBadge" class="small"></span></div><div class="disk-facts" id="nandFacts"></div><div class="small">Counters can reset on boot. Missing counters are not zero. Corrected errors alone do not predict remaining lifetime.</div><div id="nandPartitions"></div><div id="nandEvents"></div></details>
+<div class="log"><div class="log-title">Recent activity <span class="small">Since NAS service start</span></div><div id="events"></div></div>
+</section>
+<section class="stage" id="stage">
+<div class="device-zone"><div class="chassis" aria-label="Uniter enclosure">
+<div class="case-top"><div class="case-brand"><div class="emboss">Uniter</div><div class="serving" id="serving" hidden></div></div></div>
+<div class="front">
+<div class="power"><span class="led off" id="power"></span><span>POWER</span></div>
+<div class="physical-port"><span class="led off" id="led2"></span><span class="usb-slot"></span><span class="usb-caption">USB 2</span></div>
+<div class="physical-port"><span class="led off" id="led3"></span><span class="usb-slot"></span><span class="usb-caption">USB 3</span></div>
+<div class="physical-port"><span class="led off" id="led4"></span><span class="usb-slot"></span><span class="usb-caption">USB 4</span></div>
+<div class="connect-wrap"><span class="led off" id="otb"></span><button type="button" class="connect" id="connect" disabled aria-label="Connect: short press selects; long press ejects">⏻</button><span class="connect-label">CONNECT</span></div>
+</div></div>
+<div class="cables" aria-hidden="true"><div class="blank"></div><div class="wire empty" id="wire2"></div><div class="wire empty" id="wire3"></div><div class="wire empty" id="wire4"></div><div class="rear-spacer"></div><div class="rear-route" id="wire1"></div></div></div>
+<div class="drives"><div class="blank"></div><div id="port2"></div><div id="port3"></div><div id="port4"></div><div class="rear-column" id="port1"></div></div>
+<div class="connect-hint">Connect: short press to select, hold to safely eject.</div>
+</section>
+<footer class="footer"><span class="footer-status"><span id="updated"></span><span id="actionMessage" role="status" hidden></span></span></footer>
+<section class="overlay" id="inspector" hidden><div class="dialog"><div class="dialog-head"><div class="dialog-name" id="diskTitle"></div><button type="button" id="closeInspector" class="close" aria-label="Close (Esc)" title="Close (Esc)">×</button></div><div id="volumeChoices" class="volume-choice"></div><div class="disk-facts" id="facts"></div><button type="button" id="hardwareToggle" class="details-toggle">Hardware information ▾</button><div class="more-facts" id="hardware" hidden></div><form class="edit-fields" id="preferences"><label>SMB share name<input name="share" type="text" maxlength="64" required pattern="[A-Za-z0-9_-]+"></label><label>Preferred access<select name="mode"><option value="RO">Read only (RO)</option><option value="RW">Read / write (RW)</option></select></label><button type="button" class="details-toggle" id="appearanceToggle">Device appearance ▾</button><div class="appearance" id="appearance" hidden><span class="drive-icon" id="preview"></span><div class="appearance-fields"><label>Shape<select name="shape"><option value="auto">Auto-detect</option><option value="hdd">Hard drive</option><option value="ssd">SSD</option><option value="stick">Flash drive</option><option value="generic">USB storage</option></select></label><label>Color<input name="color" type="color"></label></div><div class="small">Saved by volume UUID. Appearance is not a hardware measurement.</div></div><div class="panel-note">Share names update when writes finish. Existing SMB connections may retain the old name until disconnected. Access changes apply after safe removal and reconnection. New disks start in RO. If a RW mount fails, Uniter tries RO instead.</div><div class="dialog-actions"><button type="submit" class="save">Save settings</button></div></form></div></section>
+</div></div></main></body></html>
