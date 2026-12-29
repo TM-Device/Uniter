@@ -2,6 +2,18 @@
 
 Thank you for helping give old hardware a new life.
 
+## Where to start
+
+- [Browse concrete help-wanted tasks](https://github.com/TM-Device/Uniter/issues).
+- Have original hardware? Follow the read-only [identification guide](docs/01-getting-inside.md).
+- Already on OpenWrt? Review the [SMB bring-up](docs/03-smb-nas.md).
+- No hardware? Read the [application development guide](docs/04-uniter.md),
+  run `sh tests/run.sh` (Python 3 and Node.js), and improve tests or documentation.
+
+Claim a task by commenting on its issue, or propose something else.
+Report negative results as well as successes. Mark proposed commands as
+untested until there is actual evidence; a hardware report alone is valuable.
+
 Use GitHub Issues as the single tracker. Report a hardware observation, a bug,
 a feature idea, or an offer to test. No need to flash your device just to report
 its existence.
