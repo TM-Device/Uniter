@@ -74,8 +74,10 @@ update. Results are illustrative, not performance or compatibility guarantees.
 This repository publishes application source and synthetic tests.
 It is **not yet a fresh-install release**. The first prototype uses
 a custom second-stage U-Boot and a persistent internal NAND installation.
-A reproducible build, safe case-closed migration and installation on
-another iConnect remain open work. See the [installation status](docs/installation-status.md).
+The [second-stage U-Boot build guide and source changes](bootloader/README.md)
+are now published; a fresh source build succeeded. Independent reproduction,
+RAM validation of the sanitized build, safe case-closed migration and
+installation on another iConnect remain open work. See the [installation status](docs/installation-status.md).
 
 Get started on a development computer with Git, Python 3 and Node.js:
 
@@ -100,7 +102,9 @@ health indicators are heuristics, not a remaining-lifetime estimate.
 
 DLNA and transcoding are outside this preview.
 
-Uniter code and documentation are available under the [MIT License](LICENSE).
+Uniter application code and documentation are available under the [MIT License](LICENSE).
+The [U-Boot modifications and configuration](bootloader/README.md) are
+GPL-licensed, not MIT.
 OpenWrt, Samba and U-Boot are separate upstream projects under their
 respective licenses. This repository contains no upstream firmware binaries.
 

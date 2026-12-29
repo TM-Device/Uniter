@@ -1,0 +1,65 @@
+diff --git a/arch/arm/mach-kirkwood/cpu.c b/arch/arm/mach-kirkwood/cpu.c
+index 5e964af..3bc394d 100644
+--- a/arch/arm/mach-kirkwood/cpu.c
++++ b/arch/arm/mach-kirkwood/cpu.c
+@@ -233,6 +233,14 @@ int arch_cpu_init(void)
+  * SOC specific misc init
+  */
+ #if defined(CONFIG_ARCH_MISC_INIT)
++
++#if defined(CONFIG_TARGET_ICONNECT) && defined(CONFIG_SECOND_STAGE)
++void iconnect_early_mbus_init(void)
++{
++    mvebu_mbus_probe(windows, ARRAY_SIZE(windows));
++}
++#endif
++
+ int arch_misc_init(void)
+ {
+ 	volatile u32 temp;
+@@ -259,7 +267,9 @@ int arch_misc_init(void)
+ 	set_cr(temp & ~CR_V);
+ 
+ 	/* Configure mbus windows */
++#if !defined(CONFIG_TARGET_ICONNECT) || !defined(CONFIG_SECOND_STAGE)
+ 	mvebu_mbus_probe(windows, ARRAY_SIZE(windows));
++#endif
+ 
+ 	/* checks and execute resset to factory event */
+ 	kw_sysrst_check();
+diff --git a/board/iomega/iconnect/iconnect.c b/board/iomega/iconnect/iconnect.c
+index fc7847b..6b0f4b4 100644
+--- a/board/iomega/iconnect/iconnect.c
++++ b/board/iomega/iconnect/iconnect.c
+@@ -83,8 +83,17 @@ int board_early_init_f(void)
+ 	return 0;
+ }
+ 
++
++#ifdef CONFIG_SECOND_STAGE
++extern void iconnect_early_mbus_init(void);
++#endif
++
+ int board_init(void)
+ {
++#ifdef CONFIG_SECOND_STAGE
++    iconnect_early_mbus_init();
++#endif
++
+ 	/* adress of boot parameters */
+ 	gd->bd->bi_boot_params = mvebu_sdram_bar(0) + 0x100;
+ 
+diff --git a/include/configs/iconnect.h b/include/configs/iconnect.h
+index 46de78e..c72102a 100644
+--- a/include/configs/iconnect.h
++++ b/include/configs/iconnect.h
+@@ -69,4 +69,9 @@
+ 
+ #include "openwrt-kirkwood-common.h"
+ 
++
++/* iConnect variant B: use DDR RAM for initial stack */
++#undef CONFIG_SYS_INIT_SP_ADDR
++#define CONFIG_SYS_INIT_SP_ADDR 0x01F00000
++
+ #endif /* _CONFIG_ICONNECT_H */

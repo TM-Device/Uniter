@@ -7,8 +7,9 @@ persistently from internal NAND on one original iConnect. No USB system
 disk was required.
 
 This is a development walkthrough with working RAM-boot landmarks.
-The final bootloader patch set and NAND-write procedure are still being
-reconstructed and require peer review before anyone repeats them.
+The bootloader patch set and build configuration are now published, and a
+fresh source build was successful. The sanitized build still needs a
+RAM-only hardware test; the NAND-write procedure requires peer review.
 
 ## 1. Obtain the matching upstream images
 
@@ -35,7 +36,9 @@ U-Boot 2020.04 second stage using the OpenWrt Kirkwood recipe and its
 board-specific patches. The development compiler was ARM GNU EABI GCC
 13.3.0.
 
-The following are the recorded settings/adjustments, not a complete patch:
+The [bootloader build guide](../bootloader/README.md) contains the captured
+configuration, custom patch, upstream checksums and build wrapper. The key
+settings and adjustments are:
 
 - `CONFIG_SECOND_STAGE=y`
 - `CONFIG_SYS_TEXT_BASE=0x02000000`
@@ -57,10 +60,11 @@ arm-linux-gnueabi-objdump -d --disassemble=_main u-boot
 grep -nE 'arch_misc_init|initr_nand|board_init,' common/board_r.c
 ```
 
-The exact final diff, compiler invocation and artifact provenance must
-still be recovered. The public repo does not contain a ready-to-use
-bootloader. Do not substitute upstream u-boot.kwb for the custom raw
-executable. This is a useful contribution target for Kirkwood developers.
+A clean source build without the prototype's hard-coded MAC address was
+completed on 29 December 2026. Hardware validation of that build and an
+independent repeat of the published build wrapper are still outstanding.
+The repository intentionally contains no ready-to-flash binary. Do not
+substitute upstream u-boot.kwb for the custom raw executable.
 
 ## 3. Test the second stage in RAM
 
