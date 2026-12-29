@@ -10,6 +10,10 @@ That's Uniter: a small, independent, open-source project by TM Device.
 We've built and tested one working prototype. **Help us make it
 reproducible, and bring more of these little boxes back to life.**
 
+![Uniter dashboard showing a connected 4 TB hard drive, a 1 TB hard drive and a USB flash drive](docs/images/uniter-dashboard.webp)
+
+*The working prototype serving 5 TB. Local IP address hidden.*
+
 ## What it can do
 
 - Plug in multiple USB drives and share them automatically over SMB2/3.
