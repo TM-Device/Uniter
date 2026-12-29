@@ -1,33 +1,24 @@
 # Installation status and next milestones
 
-## Demonstrated development path (one unit)
+## A working prototype, an open development path
 
-1. Preserve original firmware and bootloader data before any modification.
-2. Establish working serial-console recovery and inspect original U-Boot.
-3. Build a compatible second-stage U-Boot for iConnect, based on the
-   OpenWrt Kirkwood U-Boot 2020.04 recipe. The prototype required additional
-   initial-stack and early NAND address-window adjustments.
-4. Test second-stage U-Boot in RAM; load the matching OpenWrt initramfs
-   through TFTP; verify board detection, NAND and networking.
-5. Establish the final NAND/UBI layout and persistent OpenWrt installation.
-   Cold-boot and verify persistence before adding NAS services.
-6. Install USB storage/filesystem, Samba, Python and web dependencies;
-   configure an appropriate trusted-LAN network and authenticated SMB.
-7. Deploy Uniter daemon, service/button integration, web policy and assets;
-   test default read-only, explicit read/write, safe eject and cold boot.
+| Stage | Status | Guide |
+| --- | --- | --- |
+| Stock hardware inspection and serial console | Demonstrated on one unit | [01](01-getting-inside.md) |
+| Custom second-stage U-Boot, RAM boot and NAND detection | Demonstrated; build still needs reproduction | [02](02-openwrt.md) |
+| Persistent OpenWrt on internal NAND | Demonstrated; exact write procedure still needs review | [02](02-openwrt.md) |
+| OpenWrt USB storage and authenticated SMB | Demonstrated; manual reference guide available | [03](03-smb-nas.md) |
+| Uniter application, physical controls and dashboard | Working prototype; source and tests published, fresh installer missing | [04](04-uniter.md) |
+| Installation without opening the case | Open research | [Issue #2](https://github.com/TM-Device/Uniter/issues/2) |
+| Installation on a second physical unit | Not tested | [Issue #3](https://github.com/TM-Device/Uniter/issues/3) |
 
-This is intentionally an overview rather than a flashing guide. Exact
-bootloader source patches, a reproducible build recipe, device-specific
-partition/ECC checks, recovery instructions, a fresh application installer
-and cross-device testing are missing from this snapshot. No flash-write
-instructions are published until those prerequisites are documented and
-reviewed. Never reuse another unit's NAND dump, MAC address or U-Boot environment.
+You can contribute immediately at any completed or incomplete stage.
+No need to flash your device just to report hardware or work on tests.
+See the [README](../README.md) for all help-wanted tasks.
 
-## Help wanted
+The exact final bootloader patches, reproducible build, permanent-write
+commands, device-specific ECC checks and full recovery procedure are
+not yet ready. Do not invent missing flashing steps. Preserve your own
+backups and recovery path before any modification.
 
-- Identify other iConnect hardware/firmware revisions and report read-only
-  observations first (board revision, RAM, NAND size, stock firmware).
-- Review the second-stage bootloader approach and investigate safe,
-  case-closed installation.
-- Develop a reproducible, device-independent application installer.
-- Review LAN authorization boundaries and USB power/load limits.
+See [Backup and recovery](recovery.md) and [contribution guidelines](../CONTRIBUTING.md).
